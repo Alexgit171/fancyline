@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FANCY LINE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#" class="logo" data-screen-link="home" aria-label="FANCY LINE">
+        <img class="logo__img" src="assets/images/logo.png" alt="FANCY LINE" />
+      </a>
+
+      <nav class="nav">
+        <a href="#" data-screen-link="home" class="active">Новинки</a>
+        <a href="#" data-screen-link="product">Одежда</a>
+        <a href="#" data-screen-link="product">Обувь</a>
+        <a href="#" data-screen-link="product">Аксессуары</a>
+        <a href="#" data-screen-link="cart">Доставка и возврат</a>
+      </nav>
+
+      <button class="btn-outline" type="button">Регистрация</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="switcher" aria-label="Переключение экранов">
+      <button class="switcher__btn is-active" data-switch="home">Главная</button>
+      <button class="switcher__btn" data-switch="product">Карточка товара</button>
+      <button class="switcher__btn" data-switch="cart">Корзина</button>
+    </div>
+
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            ЗИМНЯЯ
+            <span class="hero__title--outline">КОЛЛЕКЦИЯ</span>
+          </h1>
+          <p class="hero__subtitle">НОВЫЙ КАТАЛОГ</p>
+          <button class="btn-dark" type="button" data-switch="product">Подробнее ↘</button>
+        </div>
+
+        <div class="hero__gallery" aria-label="Зимняя коллекция">
+          <img class="hero__gallery-img" src="assets/images/hero-collage.png" alt="Зимняя коллекция" />
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="product">
+      <div class="product">
+        <div class="thumbs" id="thumbs"></div>
+
+        <div class="product-view">
+          <button class="slider-arrow prev" type="button" id="prevSlide" aria-label="Предыдущее фото">‹</button>
+          <img id="mainImage" alt="Пуховик с капюшоном" />
+          <button class="slider-arrow next" type="button" id="nextSlide" aria-label="Следующее фото">›</button>
+        </div>
+
+        <div class="product-info">
+          <button class="favorite-floating" id="favTop" type="button" aria-label="Добавить в избранное">♡</button>
+          <h2 class="product-title">Пуховик с капюшоном</h2>
+          <div class="rating"><span class="stars">★★★★★</span><small>(4.8)</small></div>
+          <div class="price-row">
+            <div class="price" id="productPrice">9 250 ₽</div>
+            <div class="old-price">33 990 ₽</div>
+            <span class="badge-sale">Скидка -73%</span>
+          </div>
+          <div class="watching">👁 24 человека смотрит товар прямо сейчас</div>
+
+          <div class="field">
+            <div class="field__label">Размер: <strong id="selectedSizeLabel">42</strong></div>
+            <div class="size-list" id="sizeList"></div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">Цвет: <strong id="selectedColorLabel">Зеленый</strong></div>
+            <div class="color-list" id="colorList"></div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">Количество:</div>
+            <div class="cart-actions">
+              <div class="qty-box">
+                <button type="button" id="decreaseQty">−</button>
+                <span class="qty-value" id="qtyValue">1</span>
+                <button type="button" id="increaseQty">+</button>
+              </div>
+              <button class="btn-light add-to-cart" type="button" id="addToCartBtn">Добавить в корзину</button>
+            </div>
+          </div>
+
+          <div class="delivery">
+            <div class="delivery__title">Доступно в г. Москва</div>
+            <ul>
+              <li>Доставка курьером: 2–3 дня</li>
+              <li>Доставка в пункт выдачи: 2–3 дня</li>
+              <li>Получить в 11 магазинах через 3 дня</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="cart">
+      <div class="cart">
+        <h2 class="cart-title">Корзина</h2>
+        <div class="cart-toolbar">
+          <button type="button" id="selectAllBtn">Выбрать все</button>
+          <button type="button" id="clearCartBtn">Сбросить все</button>
+        </div>
+
+        <div class="cart-layout">
+          <div>
+            <article class="cart-item" id="cartItem">
+              <div class="check" aria-hidden="true"></div>
+              <div class="cart-item__img"><img id="cartImage" alt="Товар в корзине" /></div>
+              <div>
+                <h3 class="cart-item__title">Пуховик с капюшоном</h3>
+                <div class="meta">
+                  <div>Артикул: 808589003</div>
+                  <div>Размер: <span id="cartSize">42</span></div>
+                  <div>Цвет: <span id="cartColor">Зеленый</span></div>
+                </div>
+              </div>
+              <div class="cart-item__actions">
+                <div class="cart-prices">
+                  <div class="price" id="cartItemPrice">9 250 ₽</div>
+                  <span class="old-price">33 990 ₽</span>
+                </div>
+                <div class="icon-row">
+                  <button class="icon-btn" id="cartFavBtn" type="button" aria-label="В избранное">♡</button>
+                  <button class="icon-btn" id="removeItemBtn" type="button" aria-label="Удалить">🗑</button>
+                </div>
+                <div class="cart-qty">
+                  <div class="qty-box">
+                    <button type="button" id="cartDecrease">−</button>
+                    <span class="qty-value" id="cartQtyValue">1</span>
+                    <button type="button" id="cartIncrease">+</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <p class="empty-note" id="emptyCartNote">Корзина пуста. Добавьте товар из карточки товара.</p>
+          </div>
+
+          <aside class="summary">
+            <div class="summary__row"><span>Стоимость товаров</span><span id="summaryOriginal">33 990 ₽</span></div>
+            <div class="summary__row"><span>Скидка</span><span id="summaryDiscount">−24 740 ₽</span></div>
+            <div class="summary__total"><span>Итого</span><strong id="summaryTotal">9 250 ₽</strong></div>
+            <button class="btn-light" type="button">Оформить заказ</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
