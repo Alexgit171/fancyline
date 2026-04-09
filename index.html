@@ -15,9 +15,9 @@
 
       <nav class="nav">
         <a href="#" data-screen-link="home" class="active">Новинки</a>
-        <a href="#" data-screen-link="product">Одежда</a>
-        <a href="#" data-screen-link="product">Обувь</a>
-        <a href="#" data-screen-link="product">Аксессуары</a>
+        <a href="#" data-screen-link="catalog">Одежда</a>
+        <a href="#" data-screen-link="catalog">Обувь</a>
+        <a href="#" data-screen-link="catalog">Аксессуары</a>
         <a href="#" data-screen-link="cart">Доставка и возврат</a>
       </nav>
 
@@ -26,12 +26,6 @@
   </header>
 
   <main class="container">
-    <div class="switcher" aria-label="Переключение экранов">
-      <button class="switcher__btn is-active" data-switch="home">Главная</button>
-      <button class="switcher__btn" data-switch="product">Карточка товара</button>
-      <button class="switcher__btn" data-switch="cart">Корзина</button>
-    </div>
-
     <section class="screen active" id="home">
       <div class="hero">
         <div class="hero__content">
@@ -40,11 +34,82 @@
             <span class="hero__title--outline">КОЛЛЕКЦИЯ</span>
           </h1>
           <p class="hero__subtitle">НОВЫЙ КАТАЛОГ</p>
-          <button class="btn-dark" type="button" data-switch="product">Подробнее ↘</button>
+          <button class="btn-dark" type="button" data-switch="catalog">Подробнее ↘</button>
         </div>
 
         <div class="hero__gallery" aria-label="Зимняя коллекция">
           <img class="hero__gallery-img" src="assets/images/hero-collage.png" alt="Зимняя коллекция" />
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="catalog">
+      <div class="catalog-page">
+        <h1 class="catalog-title">Каталог</h1>
+
+        <div class="catalog-layout">
+          <aside class="filters">
+            <h2 class="filters__title">Фильтры</h2>
+
+            <div class="filter-block">
+              <div class="filter-label">Размеры:</div>
+              <div class="size-filter" id="sizeFilter"></div>
+            </div>
+
+            <div class="filter-block">
+              <div class="filter-label">Цвет:</div>
+              <div class="color-filter" id="colorFilter"></div>
+            </div>
+
+            <div class="filter-block">
+              <div class="filter-label">Цены</div>
+              <div class="text-filter" id="priceFilter"></div>
+            </div>
+
+            <div class="filter-block collapsible open">
+              <button class="filter-toggle" type="button">
+                <span>Состав ткани</span>
+                <span class="caret">⌃</span>
+              </button>
+              <div class="chips" id="fabricFilter"></div>
+            </div>
+
+            <div class="filter-block collapsible open">
+              <button class="filter-toggle" type="button">
+                <span>Сезон</span>
+                <span class="caret">⌃</span>
+              </button>
+              <div class="chips chips--column" id="seasonFilter"></div>
+            </div>
+
+            <div class="filter-block collapsible open">
+              <button class="filter-toggle" type="button">
+                <span>Длина рукава</span>
+                <span class="caret">⌃</span>
+              </button>
+              <div class="range-demo">
+                <input id="sleeveRange" type="range" min="70" max="160" value="160" />
+                <div class="range-values"><span>70</span><span>...</span><span>160</span></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="catalog-content">
+            <div class="catalog-toolbar">
+              <label class="sort-wrap">
+                <span class="sr-only">Сортировка</span>
+                <select id="sortSelect">
+                  <option value="popular">Популярные</option>
+                  <option value="new">Новое</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid"></div>
+            <div class="catalog-empty hidden" id="catalogEmpty">По выбранным параметрам ничего не найдено.</div>
+
+            <div class="pagination" id="pagination"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -55,20 +120,28 @@
 
         <div class="product-view">
           <button class="slider-arrow prev" type="button" id="prevSlide" aria-label="Предыдущее фото">‹</button>
-          <img id="mainImage" alt="Пуховик с капюшоном" />
+          <img id="mainImage" alt="Карточка товара" />
           <button class="slider-arrow next" type="button" id="nextSlide" aria-label="Следующее фото">›</button>
         </div>
 
         <div class="product-info">
+          <button class="back-link" id="backToCatalog" type="button">← Назад в каталог</button>
           <button class="favorite-floating" id="favTop" type="button" aria-label="Добавить в избранное">♡</button>
-          <h2 class="product-title">Пуховик с капюшоном</h2>
-          <div class="rating"><span class="stars">★★★★★</span><small>(4.8)</small></div>
+
+          <h2 class="product-title" id="detailTitle">Пуховик с капюшоном</h2>
+
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <small id="detailRating">(4.8)</small>
+          </div>
+
           <div class="price-row">
             <div class="price" id="productPrice">9 250 ₽</div>
-            <div class="old-price">33 990 ₽</div>
-            <span class="badge-sale">Скидка -73%</span>
+            <div class="old-price" id="detailOldPrice">33 990 ₽</div>
+            <span class="badge-sale" id="detailBadge">Скидка -73%</span>
           </div>
-          <div class="watching">👁 24 человека смотрит товар прямо сейчас</div>
+
+          <div class="watching" id="detailWatching">👁 24 человека смотрит товар прямо сейчас</div>
 
           <div class="field">
             <div class="field__label">Размер: <strong id="selectedSizeLabel">42</strong></div>
@@ -107,6 +180,7 @@
     <section class="screen" id="cart">
       <div class="cart">
         <h2 class="cart-title">Корзина</h2>
+
         <div class="cart-toolbar">
           <button type="button" id="selectAllBtn">Выбрать все</button>
           <button type="button" id="clearCartBtn">Сбросить все</button>
@@ -116,24 +190,31 @@
           <div>
             <article class="cart-item" id="cartItem">
               <div class="check" aria-hidden="true"></div>
-              <div class="cart-item__img"><img id="cartImage" alt="Товар в корзине" /></div>
+
+              <div class="cart-item__img">
+                <img id="cartImage" alt="Товар в корзине" />
+              </div>
+
               <div>
-                <h3 class="cart-item__title">Пуховик с капюшоном</h3>
+                <h3 class="cart-item__title" id="cartTitle">Пуховик с капюшоном</h3>
                 <div class="meta">
-                  <div>Артикул: 808589003</div>
+                  <div id="cartSku">Артикул: 808589003</div>
                   <div>Размер: <span id="cartSize">42</span></div>
                   <div>Цвет: <span id="cartColor">Зеленый</span></div>
                 </div>
               </div>
+
               <div class="cart-item__actions">
                 <div class="cart-prices">
                   <div class="price" id="cartItemPrice">9 250 ₽</div>
-                  <span class="old-price">33 990 ₽</span>
+                  <span class="old-price" id="cartOldPrice">33 990 ₽</span>
                 </div>
+
                 <div class="icon-row">
                   <button class="icon-btn" id="cartFavBtn" type="button" aria-label="В избранное">♡</button>
                   <button class="icon-btn" id="removeItemBtn" type="button" aria-label="Удалить">🗑</button>
                 </div>
+
                 <div class="cart-qty">
                   <div class="qty-box">
                     <button type="button" id="cartDecrease">−</button>
@@ -143,13 +224,24 @@
                 </div>
               </div>
             </article>
-            <p class="empty-note" id="emptyCartNote">Корзина пуста. Добавьте товар из карточки товара.</p>
+
+            <p class="empty-note" id="emptyCartNote">Корзина пуста. Добавьте товар из каталога или карточки товара.</p>
           </div>
 
           <aside class="summary">
-            <div class="summary__row"><span>Стоимость товаров</span><span id="summaryOriginal">33 990 ₽</span></div>
-            <div class="summary__row"><span>Скидка</span><span id="summaryDiscount">−24 740 ₽</span></div>
-            <div class="summary__total"><span>Итого</span><strong id="summaryTotal">9 250 ₽</strong></div>
+            <div class="summary__row">
+              <span>Стоимость товаров</span>
+              <span id="summaryOriginal">33 990 ₽</span>
+            </div>
+            <div class="summary__row">
+              <span>Скидка</span>
+              <span id="summaryDiscount">−24 740 ₽</span>
+            </div>
+            <div class="summary__total">
+              <span>Итого</span>
+              <strong id="summaryTotal">9 250 ₽</strong>
+            </div>
+
             <button class="btn-light" type="button">Оформить заказ</button>
           </aside>
         </div>
